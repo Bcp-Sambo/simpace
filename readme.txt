@@ -5,7 +5,7 @@ Tags: sms, bulk sms, text message, android, broadcast
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.9.1
+Stable tag: 0.9.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -132,6 +132,10 @@ No. Only to the gateway you configured. See "External services".
 
 == Changelog ==
 
+= 0.9.2 =
+* Compatibility: no longer needs a function that only exists in WordPress 7.1 and later (works on 6.2+, as stated).
+* Plugin header: the author link differs from the plugin link.
+
 = 0.9.1 =
 * Fix: the Reports bar chart showed no bars.
 * The WordPress footer is now hidden with an enqueued style instead of inline output.
@@ -168,5 +172,5 @@ No. Only to the gateway you configured. See "External services".
 
 == Upgrade Notice ==
 
-= 0.9.1 =
+= 0.9.2 =
 Pre-release. After upgrading from an older build, open Settings and press "Register with gateway" once so replies (Inbox) reach your site. Check SIMPace > Health afterwards.

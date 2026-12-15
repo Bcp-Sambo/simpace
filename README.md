@@ -14,7 +14,7 @@ businesses use the same features.
 > **Not affiliated with or endorsed by the SMSGate / capcom6 project.** SIMPace is an independent client of
 > SMSGate's public API. No SMSGate code is bundled.
 
-Current version: **0.9.1** (pre-release). See [docs/status.md](docs/status.md) for what has and has not been tested.
+Current version: **0.9.2** (pre-release). See [docs/status.md](docs/status.md) for what has and has not been tested.
 
 ## Screenshots
 

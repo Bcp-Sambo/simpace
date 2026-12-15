@@ -1,6 +1,6 @@
 {
   "name": "simpace",
-  "version": "0.9.1",
+  "version": "0.9.2",
   "private": true,
   "license": "GPL-2.0-or-later",
   "description": "Admin app for the SIMPace WordPress plugin (development tooling only).",

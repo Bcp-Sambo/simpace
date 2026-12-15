@@ -52,7 +52,8 @@ class SIMPace_Segments {
 			if ( $is_gsm ) {
 				$costs[] = isset( $ext[ $ch ] ) ? 2 : 1;
 			} else {
-				$costs[] = mb_ord( $ch, 'UTF-8' ) > 0xFFFF ? 2 : 1;
+				// A character above U+FFFF (an emoji, for example) is 4 bytes in UTF-8 and 2 UTF-16 units.
+				$costs[] = strlen( $ch ) >= 4 ? 2 : 1;
 			}
 		}
 

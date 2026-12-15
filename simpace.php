@@ -3,7 +3,7 @@
  * Plugin Name:       SIMPace
  * Plugin URI:        https://simpace.bubblebotsolutions.com
  * Description:       Send SMS broadcasts from a real SIM card in a dedicated Android phone, paced and tracked per recipient. Works with the SMSGate Android app.
- * Version:           0.9.1
+ * Version:           0.9.2
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Kabiru Sambo
@@ -23,7 +23,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SIMPACE_VERSION', '0.9.1' );
+define( 'SIMPACE_VERSION', '0.9.2' );
 define( 'SIMPACE_DB_VERSION', '1' );
 define( 'SIMPACE_FILE', __FILE__ );
 define( 'SIMPACE_DIR', plugin_dir_path( __FILE__ ) );

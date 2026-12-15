@@ -1,6 +1,6 @@
 # SIMPace status: done, tested and open
 
-Version 0.9.1 (pre-release). Last updated 2026-12-15.
+Version 0.9.2 (pre-release). Last updated 2026-12-15.
 
 ## Built
 
@@ -15,7 +15,7 @@ clean uninstall.
 
 **Milestone 3 (started):** reports and CSV export.
 
-**Added after live testing (0.9.1):** phone online/offline watch, MMS replies, campaign refresh button.
+**Added after live testing (0.9.2):** phone online/offline watch, MMS replies, campaign refresh button.
 
 ## Tested
 

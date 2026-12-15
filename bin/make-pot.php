@@ -73,7 +73,7 @@ $esc = function ( $s ) {
 	return str_replace( array( '\\', '"', "\n" ), array( '\\\\', '\\"', '\\n' ), $s );
 };
 $out  = "# Copyright (C) SIMPace contributors\n# This file is distributed under the GPL-2.0-or-later.\n";
-$out .= "msgid \"\"\nmsgstr \"\"\n\"Project-Id-Version: SIMPace 0.9.1\\n\"\n\"Report-Msgid-Bugs-To: \\n\"\n\"MIME-Version: 1.0\\n\"\n\"Content-Type: text/plain; charset=UTF-8\\n\"\n\"Content-Transfer-Encoding: 8bit\\n\"\n\"X-Domain: simpace\\n\"\n\n";
+$out .= "msgid \"\"\nmsgstr \"\"\n\"Project-Id-Version: SIMPace 0.9.2\\n\"\n\"Report-Msgid-Bugs-To: \\n\"\n\"MIME-Version: 1.0\\n\"\n\"Content-Type: text/plain; charset=UTF-8\\n\"\n\"Content-Transfer-Encoding: 8bit\\n\"\n\"X-Domain: simpace\\n\"\n\n";
 foreach ( $found as $msg => $refs ) {
 	$out .= '#: ' . implode( ' ', array_slice( array_unique( $refs ), 0, 3 ) ) . "\n";
 	if ( preg_match( '/%\d?\$?[sd]/', $msg ) ) {
