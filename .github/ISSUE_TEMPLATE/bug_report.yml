@@ -1,0 +1,42 @@
+name: Bug report
+description: Something does not work as described
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not include passwords, your webhook address, or real phone numbers. For a security problem use private vulnerability reporting instead.
+  - type: input
+    id: version
+    attributes:
+      label: SIMPace version
+      description: Shown on SIMPace > Health.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: WordPress and PHP versions
+    validations:
+      required: true
+  - type: dropdown
+    id: gateway
+    attributes:
+      label: Gateway
+      options: [SMSGate cloud, SMSGate private server, Mock]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+  - type: textarea
+    id: health
+    attributes:
+      label: Anything on the Health screen marked as a problem?

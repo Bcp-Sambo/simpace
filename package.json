@@ -1,0 +1,22 @@
+{
+  "name": "simpace",
+  "version": "0.9.1",
+  "private": true,
+  "license": "GPL-2.0-or-later",
+  "description": "Admin app for the SIMPace WordPress plugin (development tooling only).",
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "node bin/extract-strings.js && vite build",
+    "strings": "node bin/extract-strings.js"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.1.0",
+    "@vitejs/plugin-vue": "^5.2.0",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "vite": "^6.0.0",
+    "vue": "^3.5.0"
+  }
+}

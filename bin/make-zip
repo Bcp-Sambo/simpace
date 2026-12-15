@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Builds an installable zip: dist/simpace-<version>.zip
+# Needs: node/npm (to build the admin app), php (for the .pot), and tar with zip support (bsdtar, built into Windows 10+/macOS)
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+VERSION=$(grep -m1 -E '^ \* Version:' simpace.php | sed -E 's/.*Version:[[:space:]]*//' | tr -d '\r')
+[ -n "$VERSION" ] || { echo "Could not read the version from simpace.php" >&2; exit 1; }
+
+echo "==> Building the admin app"
+npm run build --silent
+
+echo "==> Building the translation template"
+php bin/make-pot.php
+
+STAGE="build/simpace"
+rm -rf build dist
+mkdir -p "$STAGE" dist
+
+cp simpace.php uninstall.php index.php readme.txt LICENSE "$STAGE/"
+cp -R includes "$STAGE/includes"
+cp -R languages "$STAGE/languages"
+mkdir -p "$STAGE/assets" && cp -R assets/app "$STAGE/assets/app"
+[ -f assets/icon.png ] && cp assets/icon.png "$STAGE/assets/" || true
+cp THIRD-PARTY-NOTICES.md "$STAGE/"
+
+# The zip contains only what runs on a site: no sources, tests, node_modules or dev tooling.
+ZIP="dist/simpace-${VERSION}.zip"
+PY=$(command -v python3 || command -v python)
+"$PY" - "$ZIP" <<'PYEOF'
+import os, sys, zipfile
+out = sys.argv[1]
+base = "build"
+with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+    for root, dirs, files in os.walk(os.path.join(base, "simpace")):
+        dirs.sort()
+        for f in sorted(files):
+            full = os.path.join(root, f)
+            arc = os.path.relpath(full, base).replace(os.sep, "/")  # forward slashes, as WordPress expects
+            z.write(full, arc)
+PYEOF
+echo "==> Created $ZIP ($(du -h "$ZIP" | cut -f1))"

@@ -1,0 +1,48 @@
+@tailwind utilities;
+
+/* Everything below is scoped to #simpace-app so wp-admin is never affected. */
+#simpace-app {
+	font-family: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+	font-size: 14px;
+	line-height: 1.45;
+	color: #0f172a;
+	background: #f8fafc;
+	margin-left: -20px; /* sit flush against the WordPress menu */
+	min-height: calc(100vh - 32px);
+	-webkit-font-smoothing: antialiased;
+}
+#simpace-app *, #simpace-app *::before, #simpace-app *::after { box-sizing: border-box; }
+#simpace-app h1, #simpace-app h2, #simpace-app h3, #simpace-app p { margin: 0; padding: 0; }
+#simpace-app button, #simpace-app input, #simpace-app select, #simpace-app textarea { font: inherit; color: inherit; }
+#simpace-app table { border-collapse: collapse; width: 100%; }
+#simpace-app a { color: #2b2a6b; }
+#simpace-app :focus-visible { outline: 2px solid #2b2a6b; outline-offset: 2px; border-radius: 6px; }
+
+#simpace-app .sp-card { @apply bg-white border border-slate-200 rounded-xl shadow-card; }
+#simpace-app .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-ink cursor-pointer transition-colors; min-height: 40px; }
+#simpace-app .btn:hover:not(:disabled) { @apply bg-slate-50; }
+#simpace-app .btn:disabled { @apply opacity-50 cursor-not-allowed; }
+#simpace-app .btn-primary { @apply border-indigo bg-indigo text-white; }
+#simpace-app .btn-primary:hover:not(:disabled) { @apply bg-indigo-800; }
+#simpace-app .btn-danger { @apply border-red-300 text-red-700; }
+#simpace-app .btn-danger:hover:not(:disabled) { @apply bg-red-50; }
+#simpace-app .btn-sm { @apply px-3 py-1.5; min-height: 32px; }
+#simpace-app .input { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-ink; min-height: 42px; box-shadow: none; }
+#simpace-app .input:focus { @apply border-indigo; outline: 2px solid #2b2a6b33; }
+#simpace-app textarea.input { min-height: 120px; resize: vertical; }
+#simpace-app .label { @apply mb-1 block text-sm font-semibold text-slate-800; }
+#simpace-app .hint { @apply mt-1 text-xs text-slate-600; }
+#simpace-app .th { @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-600 bg-slate-50 border-b border-slate-200; }
+#simpace-app .td { @apply px-4 py-3 border-b border-slate-100 align-middle; }
+#simpace-app .link { @apply font-semibold underline cursor-pointer bg-transparent border-0 p-0; color: #2b2a6b; }
+#simpace-app .pill { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+#simpace-app .pill::before { content: ''; width: 6px; height: 6px; border-radius: 9999px; background: currentColor; }
+#simpace-app .tab { @apply rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-semibold cursor-pointer; }
+#simpace-app .tab[aria-pressed='true'] { @apply border-indigo bg-indigo text-white; }
+#simpace-app .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#simpace-app .switch { @apply relative inline-block h-6 w-11 rounded-full bg-slate-400 cursor-pointer border-0 p-0; }
+#simpace-app .switch::after { content: ''; @apply absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white transition-all; }
+#simpace-app .switch[aria-checked='true'] { @apply bg-teal-600; }
+#simpace-app .switch[aria-checked='true']::after { left: 22px; }
+#simpace-app .switch:disabled { @apply opacity-50 cursor-not-allowed; }
+@media (max-width: 782px) { #simpace-app { margin-left: -10px; } }
